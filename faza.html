@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotes Random</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, #a1c4fd, #c2e9fb);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+  }
+
+  /* ☁️ Awan bergerak */
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: float linear infinite;
+  }
+  .cloud::before,
+  .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .cloud.small {
+    width: 60px;
+    height: 60px;
+    top: 20%;
+    left: -100px;
+    animation-duration: 35s;
+  }
+  .cloud.small::before {
+    width: 40px; height: 40px;
+    top: -20px; left: 10px;
+  }
+  .cloud.small::after {
+    width: 30px; height: 30px;
+    top: 10px; left: 35px;
+  }
+
+  .cloud.big {
+    width: 120px;
+    height: 120px;
+    top: 50%;
+    left: -150px;
+    animation-duration: 60s;
+  }
+  .cloud.big::before {
+    width: 80px; height: 80px;
+    top: -30px; left: 20px;
+  }
+  .cloud.big::after {
+    width: 60px; height: 60px;
+    top: 30px; left: 60px;
+  }
+
+  @keyframes float {
+    from { transform: translateX(0); }
+    to { transform: translateX(120vw); }
+  }
+
+  /* Card Quotes */
+  .quote-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Fade-in animasi */
+  .fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .quote {
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+
+  .author {
+    font-size: 1rem;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Dice 3D */
+  .dice-container {
+    width: 60px;
+    height: 60px;
+    perspective: 600px;
+    margin: 0 auto;
+    cursor: pointer;
+  }
+
+  .dice {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+  }
+
+  .side {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #ff9a9e;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+  }
+
+  .front  { transform: rotateY(0deg) translateZ(30px); }
+  .back   { transform: rotateY(180deg) translateZ(30px); }
+  .right  { transform: rotateY(90deg) translateZ(30px); }
+  .left   { transform: rotateY(-90deg) translateZ(30px); }
+  .top    { transform: rotateX(90deg) translateZ(30px); }
+  .bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+</style>
+</head>
+<body>
+  <!-- Awan -->
+  <div class="cloud small"></div>
+  <div class="cloud big"></div>
+
+  <div class="quote-card" id="quoteCard">
+    <div class="quote fade" id="quote">“Pendidikan adalah senjata paling ampuh untuk mengubah dunia.”</div>
+    <div class="author fade" id="author">– Nelson Mandela</div>
+
+    <div class="dice-container" onclick="rollDice()">
+      <div class="dice" id="dice">
+        <div class="side front">🎲</div>
+        <div class="side back">✨</div>
+        <div class="side right">⭐</div>
+        <div class="side left">🌸</div>
+        <div class="side top">💡</div>
+        <div class="side bottom">☀️</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const quotes = [
+    { text: "“Pendidikan adalah senjata paling ampuh untuk mengubah dunia.”", author: "– Nelson Mandela" },
+    { text: "“Keberhasilan bukanlah milik orang yang pintar. Keberhasilan adalah kepunyaan mereka yang senantiasa berusaha.”", author: "– BJ Habibie" },
+    { text: "“Belajar tidak pernah melelahkan pikiran.”", author: "– Leonardo da Vinci" },
+    { text: "“Jika tindakan Anda menginspirasi orang lain untuk bermimpi, bertindak, dan menjadi lebih dari sebelumnya, Anda seorang pemimpin.”", author: "– John Quincy" },
+    { text: "“Kita adalah apa yang kita kerjakan secara berulang kali. Oleh karena itu, keunggulan bukanlah suatu hal perbuatan melainkan suatu kebiasaan.”", author: "– Aristoteles" },
+    { text: "“Bangunlah kesuksesan dari kegagalan. Keputusasaan dan kegagalan adalah dua batu loncatan paling pasti menuju kesuksesan.”", author: "– Dale Carnegie" },
+    { text: "“Aku berkata kepadamu, masa lalu adalah ember berisi abu, jadi hiduplah bukan untuk hari kemarin, bukan untuk hari esok, tapi untuk saat ini. Teruslah bergerak dan lupakan masa lalu; dan ingatlah, tidak ada yang bisa mendapatkan lompatan di masa depan.”", author: "– Carl Sandburg" }
+  ];
+
+  function newQuote() {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const quoteEl = document.getElementById("quote");
+    const authorEl = document.getElementById("author");
+
+    quoteEl.classList.remove("fade");
+    authorEl.classList.remove("fade");
+    void quoteEl.offsetWidth; // trigger reflow
+    void authorEl.offsetWidth;
+
+    quoteEl.innerText = quotes[randomIndex].text;
+    authorEl.innerText = quotes[randomIndex].author;
+
+    quoteEl.classList.add("fade");
+    authorEl.classList.add("fade");
+  }
+
+  function rollDice() {
+    const dice = document.getElementById("dice");
+
+    const xRand = Math.floor(Math.random() * 4) * 90;
+    const yRand = Math.floor(Math.random() * 4) * 90;
+    dice.style.transform = `rotateX(${xRand}deg) rotateY(${yRand}deg)`;
+
+    setTimeout(newQuote, 900);
+  }
+</script>
+</body>
+</html>
